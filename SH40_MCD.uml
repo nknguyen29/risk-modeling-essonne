@@ -54,6 +54,15 @@ package "Aléas" {
     + secteur
   }
 
+  class SanitaireEpidémiques extends Aléa {
+  }
+
+  class Cyber extends Aléa {
+  }
+
+  class Terrorisme extends Aléa {
+  }
+
   class Inondation extends Naturel {
     + montée des eaux
     + précipitations
