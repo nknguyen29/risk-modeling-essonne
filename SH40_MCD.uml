@@ -1,137 +1,214 @@
 @startuml
 title Modélisation des risques dans le département de l'Essonne
 
-package "Risque"{
+package "Risque" #lightcoral {
 
-package "Enjeux" {
-  class Enjeu {
-  }
-  
-  class Population extends Enjeu{
-    + âge
-    + état de santé
-    + densité
-    + connaissance des risques
-  }
+    package "Enjeux" #lightgreen {
 
-  class Infrastructures extends Enjeu{
-    + âge
-    + type
-    + criticité
-  }
+      class Enjeu {
+      }
+    
+      class Population extends Enjeu{
+        + âge
+        + état de santé
+        + densité
+        + connaissance des risques
+      }
 
-  class ActivitésEconomiques extends Enjeu{
-    + secteur
-    + industries
-    + transport
-  }
+      class Infrastructures extends Enjeu{
+        + âge
+        + type
+        + criticité
+      }
 
-  class Environnement extends Enjeu{
-    + écosystèmes
-    + fragilité
-    + qualité des sols
-  }
+      class ActivitésEconomiques extends Enjeu{
+        + secteur
+        + industries
+        + transport
+      }
 
-  class PatrimoineCulturel extends Enjeu{
-    + monuments
-    + sites
-  }
+      class Environnement extends Enjeu{
+        + écosystèmes
+        + fragilité
+        + qualité des sols
+      }
+
+      class Industries extends Enjeu{
+        + proximité
+        + nombre d'employés
+        + secteur
+      }
+
+      class PatrimoineCulturel extends Enjeu{
+        + monuments
+        + sites
+      }
+    }
+
+    package "Aléas" #lightyellow {
+
+      class Aléa {
+        + origine
+        + intensité
+        + fréquence
+        + conséquences
+      }
+
+      class Naturel extends Aléa {
+      }
+
+      class Technologique extends Aléa {
+        + secteur
+      }
+
+      class Inondation extends Naturel {
+        + montée des eaux
+        + précipitations
+        + dégâts aux infrastructures
+      }
+
+      class MouvementDeTerrain extends Naturel {
+        + type
+        + dégâts sur les infrastructures
+      }
+
+      class RisqueClimatique extends Naturel {
+      }
+
+      class Tempête extends RisqueClimatique {
+        + vents
+        + dégradations
+      }
+
+      class IntempériesHivernales extends RisqueClimatique {
+        + neige
+        + verglas
+      }
+
+      class Canicule extends RisqueClimatique {
+        + température
+        + durée
+      }
+
+      class Séisme extends Naturel {
+        + magnitude
+        + impact sur les infrastructures
+      }
+
+      class FeuDeForêt extends Naturel {
+        + surface
+        + destruction_ecosysteme
+      }
+
+      class RuptureDeDigueBarrage extends Naturel {
+        + type
+      }
+    
+      class RisquesIndustriels extends Technologique {
+        + secteur
+        + conséquences
+      }
+
+      class RisquesNucléaires extends Technologique {
+        + exposition radioactive
+        + brèche de confinement
+      }
+
+      class TransportDeMatièresDangereuses extends Technologique {
+        + explosion
+        + émissions toxiques
+      }
+
+      class RuptureDeCanalisation extends Technologique {
+      }
+
+      class RisquesLiésAuxPollutions extends Technologique {
+      }
+
+      class PollutionAtmosphérique extends RisquesLiésAuxPollutions{
+        + émissions toxiques
+        + impact environnemental
+    }
+    }
+
 }
 
-package "Aléas" {
+package "Gestion des Risques" #lightblue {
+    class Mesures {
 
-  class Aléa {
-    + origine
-    + intensité
-    + fréquence
-    + conséquences
-  }
+    }
 
-  class Naturel extends Aléa {
-  }
+    ' Classe pour les différentes catégories
+    class InformationPréventive extends Mesures {
+        + DDRM 
+        + DICRIM
+    }
 
-  class Technologique extends Aléa {
-    + secteur
-  }
+    class PlansDeSecours extends Mesures {
+        + PCS 
+        + PICS
+    }
 
-  class Inondation extends Naturel {
-    + montée des eaux
-    + précipitations
-  }
+    class MesuresSpécifiques extends Mesures {
+        + POI 
+        + PPRN 
+        + PPRT 
+    }
 
-  class MouvementDeTerrain extends Naturel {
-    + type
-  }
+    ' Spécifiques à l'information préventive
+    class PGRI extends InformationPréventive {
+        + Plan de Gestion des Risques d'Inondation
+    }
 
-  class RisqueClimatique extends Naturel {
-  }
+    class PAPI extends InformationPréventive {
+        + Programme d'Action de Prévention des Inondations
+    }
 
-  class Tempête extends RisqueClimatique {
-    + vents
-    + dégradations
-  }
+    ' Spécifiques aux plans de secours
+    class PIDAF extends PlansDeSecours {
+        + Plan de Défense des Forêts Contre les Incendies
+    }
 
-  class IntempériesHivernales extends RisqueClimatique {
-    + neige
-    + verglas
-  }
+    class Seveso extends PlansDeSecours {
+        + Directive Seveso
+        + Réglementation des sites dangereux
+    }
 
-  class Canicule extends RisqueClimatique {
-    + température
-    + durée
-  }
+    ' Spécifiques aux mesures spécifiques
+    class ADR_RID extends MesuresSpécifiques {
+        + Réglementation du transport de matières dangereuses
+    }
 
-  class Séisme extends Naturel {
-    + magnitude
-  }
+    class MesuresAdaptationClimatique extends MesuresSpécifiques {
+        + Stratégies locales d'adaptation
+        + Réglementations d'urbanisme
+    }
 
-  class FeuDeForêt extends Naturel {
-    + surface
-    + destruction_ecosysteme
-  }
-
-  class RuptureDeDigueBarrage extends Naturel {
-    + type
-  }
-  
-  class RisquesIndustriels extends Technologique {
-  }
-
-  class RisquesNucléaires extends Technologique {
-  }
-
-  class TransportDeMatièresDangereuses extends Technologique {
-  }
-
-  class RuptureDeCanalisation extends Technologique {
-  }
-
-  class RisquesLiésAuxPollutions extends Technologique {
-  }
+    class Acteurs {
+      + Préfecture
+      + Communes
+      + Services de l'État
+      + Exploitants industriels
+    }
 }
 
-}
-
-package "Gestion des Risques" {
-  class Mesures {
-    + Information préventive (DDRM, DICRIM)
-    + Plans de secours (PCS, PICS)
-    + Mesures spécifiques (POI, PPRN, PPRT)
-  }
-
-  class Acteurs {
-    + Préfecture
-    + Communes
-    + Services de l'État
-    + Exploitants industriels
-  }
-}
+' Associations
 
 Enjeu --> Aléa : "impacté par"
-
 Aléa --> Mesures : "provoque"
 
 Mesures --> Acteurs : "mise en œuvre par"
 Acteurs --> Enjeu : "protège"
+
+Population --> Inondation : "Vulnérabilité"
+Infrastructures --> Séisme : "Impact sur les bâtiments"
+Industries --> RisquesIndustriels : "Exposition"
+Environnement --> PollutionAtmosphérique : "Impact environnemental"
+PGRI --> Inondation : "Gestion des risques"
+PAPI --> Inondation : "Prévention"
+PIDAF --> FeuDeForêt : "Prévention"
+Seveso --> RisquesIndustriels : "Réglementation"
+ADR_RID --> TransportDeMatièresDangereuses : "Transport sécurisé"
+MesuresAdaptationClimatique --> Canicule : "Adaptation"
 
 @enduml
