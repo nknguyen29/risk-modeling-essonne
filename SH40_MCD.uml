@@ -60,6 +60,14 @@ package "Risque" #lightcoral {
       class Technologique extends Aléa {
         + secteur
       }
+        class SanitaireEpidémiques extends Aléa {
+      }
+      
+      class Cyber extends Aléa {
+      }
+      
+      class Terrorisme extends Aléa {
+      }
 
       class Inondation extends Naturel {
         + montée des eaux
