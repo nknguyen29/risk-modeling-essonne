@@ -32,7 +32,7 @@ package "Risque" #lightcoral {
         + qualité des sols
       }
 
-      class Industries extends Enjeu{
+      class Industries extends Infrastructures{
         + proximité
         + nombre d'employés
         + secteur
@@ -139,9 +139,12 @@ package "Risque" #lightcoral {
 
 }
 
-package "Gestion des Risques" #lightblue {
+package "Gestion des Risques" #lightblue{
     class Mesures {
-
+        + budget : entier
+        + visée : {aléas, enjeu,
+                vulnérabilité}       
+        + échéance : date
     }
 
     ' Classe pour les différentes catégories
@@ -196,24 +199,37 @@ package "Gestion des Risques" #lightblue {
       + Services de l'État
       + Exploitants industriels
     }
+
 }
+
 
 ' Associations
 
 Inondation --> RisquesNucléaires : "peut causer"
 Séisme --> RuptureDeCanalisation : "peut provoquer"
 Tempête --> RisquesIndustriels : "peut déclencher"
-Enjeu --> Aléa : "impacté par"
-Aléa --> Mesures : "provoque"
+Enjeu --> Aléa : (Enjeu --> Aléa) impacté par
+Aléa --> Mesures : (Aléa --> Mesures) provoque
 
 Mesures --> Acteurs : "mise en œuvre par"
-Acteurs --> Enjeu : "protège"
+Acteurs --> Enjeu : (Acteurs --> Enjeu) protège
 
-PGRI --> Inondation : "Gestion des risques"
-PAPI --> Inondation : "Prévention"
-PIDAF --> FeuDeForêt : "Prévention"
+Enjeux --> Risque : (Enjeux --> Risque) Impact rétroactif\n(pollution, altération des écosystèmes,\nréchauffement climatique...)
+"Gestion des Risques" --> Risque : (Gestion des Risques --> Risque) Cherche à réduire/maîtriser
+"Gestion des Risques" --> Enjeux : (Gestion des Risques --> Enjeux) Mesures de préventions et d'informations pour préparer au mieux les populations et acteurs impactés
+
+PGRI --> Inondation : (PGRI --> Inondation) Gestion des risques
+PAPI --> Inondation : (PAPI --> Inondation) Prévention
+PIDAF --> FeuDeForêt : (PIDAF --> FeuDeForêt) Prévention
 Seveso --> RisquesIndustriels : "Réglementation"
-ADR_RID --> TransportDeMatièresDangereuses : "Transport sécurisé"
-MesuresAdaptationClimatique --> RisqueClimatique : "Adaptation"
+ADR_RID --> TransportDeMatièresDangereuses : (ADR_RID --> TransportDeMatièresDangereuses) Transport sécurisé
+MesuresAdaptationClimatique --> RisqueClimatique : (MesuresAdaptationClimatique --> RisqueClimatique) Adaptation
+
+
+note as Légende
+  (Flèche vide)Héritage : les entités enfants héritent des attributs du parent
+  (Flèche pleine)Effet / action : Effet entre entités
+end note
+
 
 @enduml
