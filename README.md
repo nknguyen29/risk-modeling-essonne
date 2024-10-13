@@ -157,17 +157,33 @@ Liens pertinents :
 - <https://www.oecd-nea.org/nsd/docs/2018/csni-r2018-14.pdf>
 - <https://www.ucsusa.org/resources/flood-risk-nuclear-power-plants>
 
+- IRSN, "Les effets des inondations sur la sûreté des centrales nucléaires," 2021
+  https://www.irsn.fr/savoir-comprendre/surete/effets-inondations-sur-surete-centrales-nucleaires
+- ASN, "Guide de l'ASN sur le risque d'inondation," 2013
+  https://www.asn.fr/l-asn-informe/actualites/guide-de-l-asn-sur-le-risque-d-inondation
+- ASN, "Guide de l'ASN n°13 sur la protection des installations nucléaires contre les inondations externes",2013
+  https://www.asn.fr/l-asn-informe/actualites/guide-de-l-asn-sur-le-risque-d-inondation
+  
+
 #### Séisme provoquant une Rupture de Canalisation
 
 Scénario : Un tremblement de terre endommage les canalisations de gaz dans une zone urbaine, provoquant des fuites et des explosions.
 
 Le tremblement de terre de Northridge en Californie, en 1994, illustre bien le risque de rupture de canalisation provoqué par un séisme. Ce séisme a causé des ruptures dans les canalisations de gaz, entraînant plusieurs incendies et explosions à travers la région.
 
+- Séisme - GEIDE
+  https://geide.asso.fr/Upload/seisme.pdf
+- IRSN "Quels sont les effets des séismes ?" 2012
+  https://www.irsn.fr/savoir-comprendre/surete/quels-sont-effets-seismes
+
 #### Tempête déclenchant des Risques Industriels
 
 Scénario : Une tempête avec des vents violents endommage les installations d'une usine chimique, entraînant une fuite de substances toxiques.
 
 Lors de l'ouragan Sandy en 2012, plusieurs installations industrielles situées sur la côte Est des États-Unis ont été gravement touchées. Les centrales nucléaires de Salem et Oyster Creek, situées dans le New Jersey, ont dû être temporairement fermées en raison de la montée des eaux qui menaçait leurs systèmes d'admission d'eau de refroidissement.
+
+- L. Radisson "Les industriels vont devoir s'adapter à des tempêtes plus violentes" 2024
+  https://www.actu-environnement.com/ae/news/risques-industriels-natech-tempetes-violentes-barpi-inventaire-rex-44622.php4
 
 ### Associations Spécifiques
 
