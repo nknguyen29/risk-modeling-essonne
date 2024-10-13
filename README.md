@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Le département de l'Essonne est exposé à une variété de risques majeurs qui peuvent avoir des conséquences significatives sur la population, les infrastructures, l'environnement et l'économie locale. Comprendre et gérer ces risques est important pour assurer la sécurité et le bien-être des habitants. C'est dans cette optique que nous avons élaboré une modélisation conceptuelle des données, basée sur le **Dossier Départemental des Risques Majeurs (DDRM)** officiel de l'Essonne. Ce document détaillé vise à expliquer les choix effectués lors de la création des classes et des relations dans notre modèle.
+Le département de l'Essonne est exposé à une variété de risques qui peuvent avoir des conséquences sur la population, les infrastructures, l'environnement et l'économie locale. C'est dans cette optique que nous avons élaboré une modélisation conceptuelle des données, basée sur le **Dossier Départemental des Risques Majeurs (DDRM)** officiel de l'Essonne. Ce document vise à expliquer les choix effectués lors de la création des classes et des relations dans notre modèle.
 
 ## Structure Générale du Modèle
 
@@ -22,15 +22,11 @@ Les **Associations** définissent les relations entre les différents éléments
 
 ## Modélisation des Enjeux
 
-### Justification du Package "Enjeux"
-
-Dans le contexte du DDRM, les enjeux représentent tout ce qui peut être affecté par un aléa. Il est important de les identifier et de les caractériser pour évaluer la vulnérabilité du territoire et planifier les actions de prévention et de protection.
-
 ### Classe "Enjeu" et ses Sous-classes
 
-La classe **Enjeu** est la classe mère qui représente de manière abstraite tout élément vulnérable du territoire. Elle se décline en plusieurs sous-classes pour capturer les différentes catégories d'enjeux :
+La classe **Enjeu** est la classe mère qui représente de manière abstraite tout élément vulnérable du territoire. Elle se décline en plusieurs sous-classes :
 
-- **Population** : Cette classe comprend des attributs tels que l'âge, l'état de santé, la densité et la connaissance des risques de la population. Ces informations sont importants pour évaluer la vulnérabilité démographique et pour élaborer des plans d'évacuation et de sensibilisation adaptés.
+- **Population** : Cette classe comprend des attributs tels que l'âge, l'état de santé, la densité et la connaissance des risques de la population.
 
 - **Infrastructures** : Elle englobe les infrastructures importantles comme les ponts, les hôpitaux, les écoles, avec des attributs tels que l'âge, le type et la criticité.
 
@@ -40,13 +36,9 @@ La classe **Enjeu** est la classe mère qui représente de manière abstraite to
 
 - **Industries** : Cette classe prend en compte les activités industrielles avec des attributs tels que la proximité, le nombre d'employés et le secteur d'activité. Les industries peuvent être à la fois des enjeux à protéger et des sources potentielles de risques technologiques.
 
-- **PatrimoineCulturel** : Elle recense les monuments et sites culturels. La préservation du patrimoine est importante pour l'identité locale.
+- **PatrimoineCulturel** : Elle recense les monuments et sites culturels.
 
 ## Modélisation des Aléas
-
-### Justification du Package "Aléas"
-
-Les aléas représentent les événements naturels ou anthropiques susceptibles de causer des dommages. Le département de l'Essonne est exposé à une variété d'aléas, tels que les inondations, les mouvements de terrain, les risques climatiques, les risques industriels, entre autres. La modélisation de ces aléas est importantle pour comprendre leur nature, leur fréquence et leur impact potentiel.
 
 ### Classe "Aléa" et ses Sous-classes
 
@@ -68,7 +60,7 @@ La classe **Aléa** est la classe mère qui regroupe les caractéristiques commu
 
   - **Séisme** : Bien que moins fréquents, les séismes sont modélisés avec des attributs sur la magnitude et l'impact sur les infrastructures.
 
-  - **FeuDeForêt** : Cette classe prend en compte la surface touchée et la destruction des écosystèmes, un enjeu important pour les zones forestières du département.
+  - **FeuDeForêt** : Cette classe prend en compte la surface touchée et la destruction des écosystèmes.
 
   - **RuptureDeDigueBarrage** : Représente le risque lié aux infrastructures hydrauliques.
 
@@ -90,13 +82,9 @@ La classe **Aléa** est la classe mère qui regroupe les caractéristiques commu
 
 - **Cyber** : Modélise les risques liés aux cyberattaques, qui peuvent avoir des conséquences sur les infrastructures critiques.
 
-- **MenaceTerroriste** : Représente le niveau de menace lié au terrorisme, un risque qui doit être pris en compte dans la planification de la sécurité.
+- **MenaceTerroriste** : Représente le niveau de menace lié au terrorisme.
 
 ## Modélisation de la Gestion des Risques
-
-### Justification du Package "Gestion des Risques"
-
-La gestion des risques est une composante importantle du DDRM, qui décrit les mesures prises pour prévenir, informer et protéger la population face aux aléas identifiés. Notre modèle reflète cette dimension en détaillant les différentes mesures et les acteurs impliqués.
 
 ### Classe "Mesures" et ses Sous-classes
 
@@ -158,11 +146,11 @@ Liens pertinents :
 - <https://www.ucsusa.org/resources/flood-risk-nuclear-power-plants>
 
 - IRSN, "Les effets des inondations sur la sûreté des centrales nucléaires," 2021
-  https://www.irsn.fr/savoir-comprendre/surete/effets-inondations-sur-surete-centrales-nucleaires
+  <https://www.irsn.fr/savoir-comprendre/surete/effets-inondations-sur-surete-centrales-nucleaires>
 - ASN, "Guide de l'ASN sur le risque d'inondation," 2013
-  https://www.asn.fr/l-asn-informe/actualites/guide-de-l-asn-sur-le-risque-d-inondation
+  <https://www.asn.fr/l-asn-informe/actualites/guide-de-l-asn-sur-le-risque-d-inondation>
 - ASN, "Guide de l'ASN n°13 sur la protection des installations nucléaires contre les inondations externes",2013
-  https://www.asn.fr/l-asn-informe/actualites/guide-de-l-asn-sur-le-risque-d-inondation
+  <https://www.asn.fr/l-asn-informe/actualites/guide-de-l-asn-sur-le-risque-d-inondation>
   
 
 #### Séisme provoquant une Rupture de Canalisation
