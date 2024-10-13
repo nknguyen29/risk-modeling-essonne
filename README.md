@@ -1,93 +1,188 @@
-# SH40_MCD
+# Modélisation Conceptuelle des Risques dans le Département de l'Essonne
 
+## Introduction
 
+Le département de l'Essonne est exposé à une variété de risques majeurs qui peuvent avoir des conséquences significatives sur la population, les infrastructures, l'environnement et l'économie locale. Comprendre et gérer ces risques est important pour assurer la sécurité et le bien-être des habitants. C'est dans cette optique que nous avons élaboré une modélisation conceptuelle des données, basée sur le **Dossier Départemental des Risques Majeurs (DDRM)** officiel de l'Essonne. Ce document détaillé vise à expliquer les choix effectués lors de la création des classes et des relations dans notre modèle.
 
-## Getting started
+## Structure Générale du Modèle
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Notre modèle est structuré autour de trois principaux ensembles : les **Risque** (qui comprend **Aléas** et **Enjeux**), la **Gestion des Risques** et les **Associations**.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Risque
 
-## Add your files
+Le package **Risque** regroupe les classes relatives aux **Enjeux** et aux **Aléas**. Les enjeux représentent les éléments vulnérables susceptibles d'être affectés par un aléa, tandis que les aléas sont les événements potentiels pouvant causer des dommages.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+### Gestion des Risques
 
-```
-cd existing_repo
-git remote add origin https://gitlab.utc.fr/sunyecha/sh40_mcd.git
-git branch -M main
-git push -uf origin main
-```
+Le package **Gestion des Risques** concerne les **Mesures** prises pour prévenir ou atténuer les effets des aléas, ainsi que les **Acteurs** impliqués dans la mise en œuvre de ces mesures.
 
-## Integrate with your tools
+### Associations
 
-- [ ] [Set up project integrations](https://gitlab.utc.fr/sunyecha/sh40_mcd/-/settings/integrations)
+Les **Associations** définissent les relations entre les différents éléments du modèle. Elles permettent de comprendre comment les aléas impactent les enjeux, comment les mesures sont déclenchées par les aléas, et quels acteurs sont responsables de la mise en œuvre des mesures pour protéger les enjeux.
 
-## Collaborate with your team
+## Modélisation des Enjeux
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Justification du Package "Enjeux"
 
-## Test and Deploy
+Dans le contexte du DDRM, les enjeux représentent tout ce qui peut être affecté par un aléa. Il est important de les identifier et de les caractériser pour évaluer la vulnérabilité du territoire et planifier les actions de prévention et de protection.
 
-Use the built-in continuous integration in GitLab.
+### Classe "Enjeu" et ses Sous-classes
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+La classe **Enjeu** est la classe mère qui représente de manière abstraite tout élément vulnérable du territoire. Elle se décline en plusieurs sous-classes pour capturer les différentes catégories d'enjeux :
 
-***
+- **Population** : Cette classe comprend des attributs tels que l'âge, l'état de santé, la densité et la connaissance des risques de la population. Ces informations sont importants pour évaluer la vulnérabilité démographique et pour élaborer des plans d'évacuation et de sensibilisation adaptés.
 
-# Editing this README
+- **Infrastructures** : Elle englobe les infrastructures importantles comme les ponts, les hôpitaux, les écoles, avec des attributs tels que l'âge, le type et la criticité.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- **Transport** : Cette classe regroupe les différents modes de transport (routes, chemins de fer, transports en commun) avec des informations sur le type, le nombre de passagers et la fréquence.
 
-## Suggestions for a good README
+- **Environnement** : Elle inclut les écosystèmes naturels et la qualité des sols.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- **Industries** : Cette classe prend en compte les activités industrielles avec des attributs tels que la proximité, le nombre d'employés et le secteur d'activité. Les industries peuvent être à la fois des enjeux à protéger et des sources potentielles de risques technologiques.
 
-## Name
-Choose a self-explaining name for your project.
+- **PatrimoineCulturel** : Elle recense les monuments et sites culturels. La préservation du patrimoine est importante pour l'identité locale.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Modélisation des Aléas
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Justification du Package "Aléas"
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Les aléas représentent les événements naturels ou anthropiques susceptibles de causer des dommages. Le département de l'Essonne est exposé à une variété d'aléas, tels que les inondations, les mouvements de terrain, les risques climatiques, les risques industriels, entre autres. La modélisation de ces aléas est importantle pour comprendre leur nature, leur fréquence et leur impact potentiel.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Classe "Aléa" et ses Sous-classes
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+La classe **Aléa** est la classe mère qui regroupe les caractéristiques communes à tous les aléas, avec des attributs comme l'origine, l'intensité, la fréquence et les conséquences. Elle se subdivise en plusieurs sous-classes pour représenter les différents types d'aléas :
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- **Naturel** : Cette sous-classe regroupe les aléas d'origine naturelle.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+  - **Inondation** : Avec des attributs tels que la montée des eaux, les précipitations et les dégâts aux infrastructures, cette classe est particulièrement importante compte tenu des risques d'inondation dans l'Essonne.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+  - **MouvementDeTerrain** : Inclut le type de mouvement (glissement, effondrement) et les dégâts sur les infrastructures.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+  - **RisqueClimatique** : Regroupe les aléas liés aux conditions climatiques extrêmes, subdivisés en :
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+    - **Tempête** : Avec des informations sur les vents et les dégradations potentielles.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+    - **IntempériesHivernales** : Incluant la neige et le verglas, qui peuvent perturber les transports et les infrastructures.
 
-## License
-For open source projects, say how it is licensed.
+    - **Canicule** : Avec des attributs sur la température et la durée, reflétant les épisodes de fortes chaleurs.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+  - **Séisme** : Bien que moins fréquents, les séismes sont modélisés avec des attributs sur la magnitude et l'impact sur les infrastructures.
+
+  - **FeuDeForêt** : Cette classe prend en compte la surface touchée et la destruction des écosystèmes, un enjeu important pour les zones forestières du département.
+
+  - **RuptureDeDigueBarrage** : Représente le risque lié aux infrastructures hydrauliques.
+
+- **Technologique** : Cette sous-classe concerne les aléas liés aux activités humaines.
+
+  - **RisquesIndustriels** : Avec des informations sur le secteur industriel concerné et les conséquences possibles, reflétant les risques d'accidents industriels.
+
+  - **RisquesNucléaires** : Inclut l'exposition radioactive et la brèche de confinement, bien que ce risque soit moins présent en Essonne.
+
+  - **TransportDeMatièresDangereuses** : Modélise les risques liés au transport de substances dangereuses, avec des attributs sur l'explosion et les émissions toxiques.
+
+  - **RuptureDeCanalisation** : Prend en compte les risques liés aux réseaux de distribution de gaz, d'eau ou d'autres fluides.
+
+  - **RisquesLiésAuxPollutions** : Englobe les pollutions diverses, avec une sous-classe spécifique :
+
+    - **PollutionAtmosphérique** : Avec des attributs sur les émissions toxiques et l'impact environnemental.
+
+- **SanitaireEpidémiques** : Cette classe représente les risques sanitaires, tels que les épidémies, un sujet d'actualité important.
+
+- **Cyber** : Modélise les risques liés aux cyberattaques, qui peuvent avoir des conséquences sur les infrastructures critiques.
+
+- **MenaceTerroriste** : Représente le niveau de menace lié au terrorisme, un risque qui doit être pris en compte dans la planification de la sécurité.
+
+## Modélisation de la Gestion des Risques
+
+### Justification du Package "Gestion des Risques"
+
+La gestion des risques est une composante importantle du DDRM, qui décrit les mesures prises pour prévenir, informer et protéger la population face aux aléas identifiés. Notre modèle reflète cette dimension en détaillant les différentes mesures et les acteurs impliqués.
+
+### Classe "Mesures" et ses Sous-classes
+
+La classe **Mesures** représente les différentes actions et plans mis en place pour gérer les risques. Elle se décline en plusieurs sous-classes :
+
+- **InformationPréventive** : Cette sous-classe inclut les outils d'information et de sensibilisation, tels que le DDRM lui-même et le DICRIM (Document d'Information Communal sur les Risques Majeurs). L'information préventive est fondamentale pour préparer la population et réduire la vulnérabilité.
+
+  - **PGRI** : Le Plan de Gestion des Risques d'Inondation, spécifique à la gestion des inondations.
+
+  - **PAPI** : Le Programme d'Action de Prévention des Inondations, qui vise à réduire les conséquences des inondations.
+
+- **PlansDeSecours** : Regroupe les plans d'urgence et de secours.
+
+  - **PCS** : Le Plan Communal de Sauvegarde, qui organise la réponse locale en cas de crise.
+
+  - **PICS** : Le Plan Intercommunal de Sauvegarde, pour une coordination entre communes.
+
+  - **PIDAF** : Le Plan de Défense des Forêts Contre les Incendies, important pour prévenir et lutter contre les feux de forêt.
+
+  - **Seveso** : La Directive Seveso, qui encadre les sites industriels à haut risque.
+
+- **MesuresSpécifiques** : Englobe des actions ciblées sur certains risques.
+
+  - **POI** : Le Plan d'Opération Interne, élaboré par les exploitants industriels pour organiser les moyens privés en cas d'accident.
+
+  - **PPRN** : Le Plan de Prévention des Risques Naturels, qui réglemente l'utilisation des sols en zones à risques naturels.
+
+  - **PPRT** : Le Plan de Prévention des Risques Technologiques, pour les zones à risques industriels.
+
+  - **ADR_RID** : La Réglementation du transport de matières dangereuses, pour assurer un transport sécurisé.
+
+  - **MesuresAdaptationClimatique** : Inclut les stratégies locales d'adaptation au changement climatique et les réglementations d'urbanisme associées.
+
+### Classe "Acteurs"
+
+Les **Acteurs** jouent un rôle important dans la gestion des risques. Cette classe regroupe les entités responsables de la mise en œuvre des mesures :
+
+- **Préfecture** : Coordonne les actions au niveau départemental et déclenche les plans d'urgence.
+
+- **Communes** : Responsables de l'information préventive et de l'organisation des secours locaux.
+
+- **Services de l'État** : Incluent les services de secours, les forces de l'ordre et les services techniques.
+
+- **Exploitants industriels** : Doivent assurer la sécurité de leurs installations et élaborer des plans internes d'intervention.
+
+### Associations "Déclenche" (risque naturel -> risque technologique)
+
+Les relations concrètes ajoutées au modèle permettent de mettre en évidence des scénarios où un aléa naturel peut provoquer un aléa technologique spécifique. Cela renforce la compréhension des risques et la nécessité d'une approche intégrée de la gestion des risques.
+
+#### Inondation déclenchant un Risque Nucléaire
+
+Scénario : Une inondation exceptionnelle provoquée par de fortes précipitations entraîne la montée des eaux de la rivière proche d'une centrale nucléaire située dans le département. Les systèmes de protection contre les inondations sont dépassés, ce qui conduit à l'inondation des installations essentielles de la centrale. Les systèmes de refroidissement sont affectés, augmentant le risque de surchauffe du réacteur et potentiellement d'un accident nucléaire.
+
+Un exemple concret est l'inondation survenue en 2011 à la centrale nucléaire de Fort Calhoun, située près de la rivière Missouri aux États-Unis. De fortes précipitations et la fonte des neiges ont provoqué une montée des eaux qui a submergé les systèmes de protection de la centrale. Des barrières de protection ont été percées, et le site a dû passer en mode d’alimentation de secours pour maintenir le refroidissement du réacteur. Cet événement reflète les risques que les inondations posent aux centrales nucléaires, similaires à ceux observés lors de la catastrophe de Fukushima en 2011, où un tsunami a endommagé les systèmes de refroidissement, entraînant un accident nucléaire
+
+Liens pertinents :
+
+- <https://www.oecd-nea.org/nsd/docs/2018/csni-r2018-14.pdf>
+- <https://www.ucsusa.org/resources/flood-risk-nuclear-power-plants>
+
+#### Séisme provoquant une Rupture de Canalisation
+
+Scénario : Un tremblement de terre endommage les canalisations de gaz dans une zone urbaine, provoquant des fuites et des explosions.
+
+Le tremblement de terre de Northridge en Californie, en 1994, illustre bien le risque de rupture de canalisation provoqué par un séisme. Ce séisme a causé des ruptures dans les canalisations de gaz, entraînant plusieurs incendies et explosions à travers la région.
+
+#### Tempête déclenchant des Risques Industriels
+
+Scénario : Une tempête avec des vents violents endommage les installations d'une usine chimique, entraînant une fuite de substances toxiques.
+
+Lors de l'ouragan Sandy en 2012, plusieurs installations industrielles situées sur la côte Est des États-Unis ont été gravement touchées. Les centrales nucléaires de Salem et Oyster Creek, situées dans le New Jersey, ont dû être temporairement fermées en raison de la montée des eaux qui menaçait leurs systèmes d'admission d'eau de refroidissement.
+
+### Associations Spécifiques
+
+Certaines mesures sont spécifiquement liées à des aléas particuliers :
+
+- **PGRI** et **PAPI** sont associés à **Inondation** : Ces plans sont conçus pour gérer les risques liés aux inondations, un aléa majeur dans l'Essonne.
+
+- **PIDAF** est associé à **FeuDeForêt** : Il vise à prévenir et à combattre les incendies de forêt.
+
+- **Seveso** est lié à **RisquesIndustriels** : La directive Seveso réglemente les sites industriels présentant des risques majeurs.
+
+- **ADR_RID** est associé à **TransportDeMatièresDangereuses** : Cette réglementation assure la sécurité lors du transport de substances dangereuses.
+
+- **MesuresAdaptationClimatique** sont liées à **RisqueClimatique** : Elles comprennent les stratégies pour s'adapter aux effets du changement climatique.
+
+## Conclusion
+
+Ces relations permettent de modéliser les interactions complexes entre les aléas, les enjeux, les mesures et les acteurs. Elles reflètent la réalité de la gestion des risques, où chaque aléa nécessite des mesures spécifiques, mises en œuvre par des acteurs déterminés, pour protéger des enjeux précis. Cette modélisation facilite la compréhension globale du système de gestion des risques dans l'Essonne.

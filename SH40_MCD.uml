@@ -21,15 +21,14 @@ package "Risque" #lightcoral {
         + criticité
       }
 
-      class ActivitésEconomiques extends Enjeu{
-        + secteur
-        + industries
-        + transport
+      class Transport extends Enjeu{
+        + type
+        + nombre de passagers
+        + fréquence
       }
 
       class Environnement extends Enjeu{
         + écosystèmes
-        + fragilité
         + qualité des sols
       }
 
@@ -66,7 +65,7 @@ package "Risque" #lightcoral {
       class Cyber extends Aléa {
       }
       
-      class Terrorisme extends Aléa {
+      class MenaceTerroriste extends Aléa {
       }
 
       class Inondation extends Naturel {
@@ -109,7 +108,6 @@ package "Risque" #lightcoral {
       }
 
       class RuptureDeDigueBarrage extends Naturel {
-        + type
       }
     
       class RisquesIndustriels extends Technologique {
@@ -202,21 +200,20 @@ package "Gestion des Risques" #lightblue {
 
 ' Associations
 
+Inondation --> RisquesNucléaires : "peut causer"
+Séisme --> RuptureDeCanalisation : "peut provoquer"
+Tempête --> RisquesIndustriels : "peut déclencher"
 Enjeu --> Aléa : "impacté par"
 Aléa --> Mesures : "provoque"
 
 Mesures --> Acteurs : "mise en œuvre par"
 Acteurs --> Enjeu : "protège"
 
-Population --> Inondation : "Vulnérabilité"
-Infrastructures --> Séisme : "Impact sur les bâtiments"
-Industries --> RisquesIndustriels : "Exposition"
-Environnement --> PollutionAtmosphérique : "Impact environnemental"
 PGRI --> Inondation : "Gestion des risques"
 PAPI --> Inondation : "Prévention"
 PIDAF --> FeuDeForêt : "Prévention"
 Seveso --> RisquesIndustriels : "Réglementation"
 ADR_RID --> TransportDeMatièresDangereuses : "Transport sécurisé"
-MesuresAdaptationClimatique --> Canicule : "Adaptation"
+MesuresAdaptationClimatique --> RisqueClimatique : "Adaptation"
 
 @enduml
